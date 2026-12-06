@@ -1,0 +1,342 @@
+{
+  "generated_at": "2026-12-06T18:20:09+00:00",
+  "server": "PostgreSQL 17.10",
+  "database": "olist_commerce360",
+  "secondary_indexes_created": 17,
+  "comparisons": [
+    {
+      "query_id": "Q1_product_sales_lookup",
+      "description": "Single-product sales & freight breakdown (fact_order_items + dim_product + dim_date)",
+      "before_time_ms": 7.036,
+      "after_time_ms": 0.144,
+      "time_reduction_pct": 97.95,
+      "before_cost": 3019.81,
+      "after_cost": 56.43,
+      "cost_reduction_pct": 98.13,
+      "before_nodes": [
+        "Aggregate",
+        "Index Scan",
+        "Nested Loop",
+        "Seq Scan",
+        "Sort"
+      ],
+      "after_nodes": [
+        "Aggregate",
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan",
+        "Hash",
+        "Hash Join",
+        "Seq Scan",
+        "Sort"
+      ],
+      "before_buffers_hit": 1577,
+      "after_buffers_hit": 15
+    },
+    {
+      "query_id": "Q2_customer_order_history",
+      "description": "Customer lifetime order & review history (fact_orders + dim_order_status + dim_date)",
+      "before_time_ms": 7.57,
+      "after_time_ms": 0.29,
+      "time_reduction_pct": 96.17,
+      "before_cost": 3695.37,
+      "after_cost": 229.24,
+      "cost_reduction_pct": 93.8,
+      "before_nodes": [
+        "Hash",
+        "Hash Join",
+        "Index Scan",
+        "Memoize",
+        "Nested Loop",
+        "Seq Scan",
+        "Sort"
+      ],
+      "after_nodes": [
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan",
+        "Hash",
+        "Hash Join",
+        "Seq Scan",
+        "Sort"
+      ],
+      "before_buffers_hit": 2181,
+      "after_buffers_hit": 67
+    },
+    {
+      "query_id": "Q3_late_deliveries_date_range",
+      "description": "Late deliveries in Black Friday week 2017-11-20..2017-11-30 (fact_orders + dim_customer)",
+      "before_time_ms": 145.934,
+      "after_time_ms": 2.909,
+      "time_reduction_pct": 98.01,
+      "before_cost": 5374.14,
+      "after_cost": 2837.41,
+      "cost_reduction_pct": 47.2,
+      "before_nodes": [
+        "Aggregate",
+        "Gather Merge",
+        "Index Scan",
+        "Nested Loop",
+        "Seq Scan",
+        "Sort"
+      ],
+      "after_nodes": [
+        "Aggregate",
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan",
+        "BitmapAnd",
+        "Index Scan",
+        "Nested Loop",
+        "Sort"
+      ],
+      "before_buffers_hit": 4345,
+      "after_buffers_hit": 2806
+    },
+    {
+      "query_id": "Q4_seller_date_range_items",
+      "description": "Seller revenue & freight for top seller in Q1 2018 (fact_order_items + dim_seller)",
+      "before_time_ms": 157.848,
+      "after_time_ms": 0.93,
+      "time_reduction_pct": 99.41,
+      "before_cost": 4071.2,
+      "after_cost": 554.26,
+      "cost_reduction_pct": 86.39,
+      "before_nodes": [
+        "Aggregate",
+        "Gather Merge",
+        "Index Scan",
+        "Nested Loop",
+        "Seq Scan",
+        "Sort"
+      ],
+      "after_nodes": [
+        "Aggregate",
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan",
+        "Hash",
+        "Hash Join",
+        "Seq Scan",
+        "Sort"
+      ],
+      "before_buffers_hit": 2050,
+      "after_buffers_hit": 399
+    },
+    {
+      "query_id": "Q5_voucher_payments_window",
+      "description": "Voucher payments in Q2 2018 (fact_payments + dim_payment_type + dim_date)",
+      "before_time_ms": 8.919,
+      "after_time_ms": 2.332,
+      "time_reduction_pct": 73.85,
+      "before_cost": 2899.68,
+      "after_cost": 1870.34,
+      "cost_reduction_pct": 35.5,
+      "before_nodes": [
+        "Aggregate",
+        "Hash",
+        "Hash Join",
+        "Seq Scan",
+        "Sort"
+      ],
+      "after_nodes": [
+        "Aggregate",
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan",
+        "BitmapAnd",
+        "Hash",
+        "Hash Join",
+        "Nested Loop",
+        "Seq Scan",
+        "Sort"
+      ],
+      "before_buffers_hit": 1185,
+      "after_buffers_hit": 548
+    }
+  ],
+  "before": {
+    "Q1_product_sales_lookup": {
+      "description": "Single-product sales & freight breakdown (fact_order_items + dim_product + dim_date)",
+      "execution_time_ms": 7.036,
+      "planning_time_ms": 0.101,
+      "total_cost": 3019.81,
+      "startup_cost": 3019.67,
+      "actual_rows": 1,
+      "shared_hit_blocks": 1577,
+      "shared_read_blocks": 0,
+      "node_types": [
+        "Aggregate",
+        "Index Scan",
+        "Nested Loop",
+        "Seq Scan",
+        "Sort"
+      ]
+    },
+    "Q2_customer_order_history": {
+      "description": "Customer lifetime order & review history (fact_orders + dim_order_status + dim_date)",
+      "execution_time_ms": 7.57,
+      "planning_time_ms": 0.245,
+      "total_cost": 3695.37,
+      "startup_cost": 3695.25,
+      "actual_rows": 54,
+      "shared_hit_blocks": 2181,
+      "shared_read_blocks": 0,
+      "node_types": [
+        "Hash",
+        "Hash Join",
+        "Index Scan",
+        "Memoize",
+        "Nested Loop",
+        "Seq Scan",
+        "Sort"
+      ]
+    },
+    "Q3_late_deliveries_date_range": {
+      "description": "Late deliveries in Black Friday week 2017-11-20..2017-11-30 (fact_orders + dim_customer)",
+      "execution_time_ms": 145.934,
+      "planning_time_ms": 0.314,
+      "total_cost": 5374.14,
+      "startup_cost": 5373.81,
+      "actual_rows": 23,
+      "shared_hit_blocks": 4345,
+      "shared_read_blocks": 0,
+      "node_types": [
+        "Aggregate",
+        "Gather Merge",
+        "Index Scan",
+        "Nested Loop",
+        "Seq Scan",
+        "Sort"
+      ]
+    },
+    "Q4_seller_date_range_items": {
+      "description": "Seller revenue & freight for top seller in Q1 2018 (fact_order_items + dim_seller)",
+      "execution_time_ms": 157.848,
+      "planning_time_ms": 0.18,
+      "total_cost": 4071.2,
+      "startup_cost": 4071.13,
+      "actual_rows": 3,
+      "shared_hit_blocks": 2050,
+      "shared_read_blocks": 0,
+      "node_types": [
+        "Aggregate",
+        "Gather Merge",
+        "Index Scan",
+        "Nested Loop",
+        "Seq Scan",
+        "Sort"
+      ]
+    },
+    "Q5_voucher_payments_window": {
+      "description": "Voucher payments in Q2 2018 (fact_payments + dim_payment_type + dim_date)",
+      "execution_time_ms": 8.919,
+      "planning_time_ms": 0.152,
+      "total_cost": 2899.68,
+      "startup_cost": 2899.59,
+      "actual_rows": 3,
+      "shared_hit_blocks": 1185,
+      "shared_read_blocks": 0,
+      "node_types": [
+        "Aggregate",
+        "Hash",
+        "Hash Join",
+        "Seq Scan",
+        "Sort"
+      ]
+    }
+  },
+  "after": {
+    "Q1_product_sales_lookup": {
+      "description": "Single-product sales & freight breakdown (fact_order_items + dim_product + dim_date)",
+      "execution_time_ms": 0.144,
+      "planning_time_ms": 0.126,
+      "total_cost": 56.43,
+      "startup_cost": 56.29,
+      "actual_rows": 1,
+      "shared_hit_blocks": 15,
+      "shared_read_blocks": 0,
+      "node_types": [
+        "Aggregate",
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan",
+        "Hash",
+        "Hash Join",
+        "Seq Scan",
+        "Sort"
+      ]
+    },
+    "Q2_customer_order_history": {
+      "description": "Customer lifetime order & review history (fact_orders + dim_order_status + dim_date)",
+      "execution_time_ms": 0.29,
+      "planning_time_ms": 0.215,
+      "total_cost": 229.24,
+      "startup_cost": 229.11,
+      "actual_rows": 54,
+      "shared_hit_blocks": 67,
+      "shared_read_blocks": 0,
+      "node_types": [
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan",
+        "Hash",
+        "Hash Join",
+        "Seq Scan",
+        "Sort"
+      ]
+    },
+    "Q3_late_deliveries_date_range": {
+      "description": "Late deliveries in Black Friday week 2017-11-20..2017-11-30 (fact_orders + dim_customer)",
+      "execution_time_ms": 2.909,
+      "planning_time_ms": 0.233,
+      "total_cost": 2837.41,
+      "startup_cost": 2837.06,
+      "actual_rows": 23,
+      "shared_hit_blocks": 2806,
+      "shared_read_blocks": 0,
+      "node_types": [
+        "Aggregate",
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan",
+        "BitmapAnd",
+        "Index Scan",
+        "Nested Loop",
+        "Sort"
+      ]
+    },
+    "Q4_seller_date_range_items": {
+      "description": "Seller revenue & freight for top seller in Q1 2018 (fact_order_items + dim_seller)",
+      "execution_time_ms": 0.93,
+      "planning_time_ms": 0.154,
+      "total_cost": 554.26,
+      "startup_cost": 554.19,
+      "actual_rows": 3,
+      "shared_hit_blocks": 399,
+      "shared_read_blocks": 0,
+      "node_types": [
+        "Aggregate",
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan",
+        "Hash",
+        "Hash Join",
+        "Seq Scan",
+        "Sort"
+      ]
+    },
+    "Q5_voucher_payments_window": {
+      "description": "Voucher payments in Q2 2018 (fact_payments + dim_payment_type + dim_date)",
+      "execution_time_ms": 2.332,
+      "planning_time_ms": 0.214,
+      "total_cost": 1870.34,
+      "startup_cost": 1870.25,
+      "actual_rows": 3,
+      "shared_hit_blocks": 548,
+      "shared_read_blocks": 0,
+      "node_types": [
+        "Aggregate",
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan",
+        "BitmapAnd",
+        "Hash",
+        "Hash Join",
+        "Nested Loop",
+        "Seq Scan",
+        "Sort"
+      ]
+    }
+  }
+}

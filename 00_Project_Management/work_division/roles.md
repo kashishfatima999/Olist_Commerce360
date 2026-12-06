@@ -11,27 +11,37 @@ The leads are not the only people who do the work in their area. Each lead is ac
   - Pipeline runner, logging and verification
   - Phase 2 CI
   - Reviews M2
-- **Phase 3:** indexing and `EXPLAIN ANALYZE` before/after comparison, plus the Indexing Report.
+- **Phase 3 (one third, DEC-038):**
+  - Reporting views (`project_reporting.vw_monthly_sales`, `vw_customer_analysis`, `vw_product_performance`)
+  - Query optimization: `EXPLAIN ANALYZE` before/after comparison + `CREATE INDEX` scripts
+  - Indexing Report PDF (`01_Project_Documentation/phase3/P3_04_Indexing_Report.pdf`)
+  - Phase 3 verification tests
+  - Reviews M2 (Aliyah)
 
-## M2: Business analysis and modeling lead (Khadija Faiz)
+## M2: Business analysis and modeling lead (Khadija Faiz — Phases 1–2; Aliyah Rasheed — Phase 3, DEC-038)
 - **Phase 1 (main load):** reviews the proposal, BRD, and fact/dimension identification. Owns the decision log for design decisions.
 - **Phase 2 (one third, DEC-029):**
   - Cleaning `stg_*` -> `cln_*` (TR-01 to TR-15)
   - Dimension loads with surrogate keys and unknown members
   - Data Cleaning Report PDF
   - Reviews M3
-- **Phase 3:** Business Insights Report and the decision page narrative.
+- **Phase 3 (one third, DEC-038 — Aliyah Rasheed):**
+  - Analytical SQL queries (`SUM`, `AVG`, `COUNT`, MoM growth, `BQ-01`–`BQ-13`)
+  - OLAP queries (`ROLLUP` Region -> Category -> Product; `CUBE` Region x Channel)
+  - Business Insights Report PDF (including Decision Page narrative for Power BI)
+  - Final Presentation PPT compilation (once Khadija completes Power BI; all members contribute slides)
+  - Reviews M3 (Khadija)
 
-## M3: Analytics and BI lead (Aliyah Rasheed)
+## M3: Analytics and BI lead (Aliyah Rasheed — Phases 1–2; Khadija Faiz — Phase 3, DEC-038)
 - **Phase 1:** reviews the business questions and their mapping, and checks every question can be answered in SQL or Power BI. Runs the final consistency check.
 - **Phase 2 (one third, DEC-029):**
   - Fact loads (business-key -> surrogate-key lookups)
   - Quality checks (completeness, accuracy, integrity)
   - Data Quality Report PDF
   - Reviews M1
-- **Phase 3 (main load):**
-  - Analytical SQL, `ROLLUP` and `CUBE`
-  - Reporting views
-  - Power BI model (fact and dimension tables imported separately, with relationships and measures)
-  - 3-page dashboard and screenshots
+- **Phase 3 (one third, DEC-038 — Khadija Faiz):**
+  - Power BI model only (connect to `project_dw` / `project_reporting`, relationships and DAX measures)
+  - 3-page Power BI Dashboard (`.pbix`: Executive Overview, Detailed Analysis, Decision Page)
+  - Dashboard Screenshots PDF (`P3_05_Dashboard_Screenshots.pdf`)
+  - Reviews M1 (Kashish)
   - Final presentation (all members present)
