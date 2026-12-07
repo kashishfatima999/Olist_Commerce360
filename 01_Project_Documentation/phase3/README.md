@@ -29,9 +29,9 @@ To keep workload balanced (~8–10 hours per member), the Power BI `.pbix` build
 | Reporting Views (SQL) | `05_Analytics/views/01_reporting_views.sql` (`vw_monthly_sales`, `vw_customer_analysis`, `vw_product_performance`) | M1 | Done |
 | Query Optimization (`EXPLAIN ANALYZE` + `CREATE INDEX`) | `05_Analytics/indexing/` | M1 | Done |
 | Indexing Report (PDF) | `01_Project_Documentation/phase3/P3_04_Indexing_Report.pdf` | M1 | Done |
-| Analytical SQL Queries (SQL) | `05_Analytics/analytical_sql/` | M2 | Todo |
-| OLAP Queries (`ROLLUP`, `CUBE`) (SQL) | `05_Analytics/olap/` | M2 | Todo |
-| Business Insights Report (PDF) | `01_Project_Documentation/phase3/P3_06_Business_Insights_Report.pdf` | M2 | Todo |
+| Analytical SQL Queries (SQL) | `05_Analytics/analytical_sql/01_analytical_queries.sql` | M2 | Done |
+| OLAP Queries (`ROLLUP`, `CUBE`) (SQL) | `05_Analytics/olap/01_olap_rollup_cube.sql` | M2 | Done |
+| Business Insights Report (PDF) | `01_Project_Documentation/phase3/P3_06_Business_Insights_Report.pdf` | M2 | Done |
 | Power BI Dashboard (PBIX) | `06_Dashboard/Olist_Commerce360.pbix` | M3 | Todo |
 | Dashboard Screenshots (PDF) | `01_Project_Documentation/phase3/P3_05_Dashboard_Screenshots.pdf` | M3 | Todo |
 | Final Presentation (PPT) | `06_Dashboard/Olist_Commerce360_Final_Presentation.pptx` | M2 *(compiled after M3, all contribute)* | Todo |

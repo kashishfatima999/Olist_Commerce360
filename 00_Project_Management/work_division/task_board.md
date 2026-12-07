@@ -77,9 +77,9 @@ Phase 3 role swap (DEC-038): **M1** = Kashish Fatima, **M2** = Aliyah Rasheed, *
 | P3-03 | Query optimization (`EXPLAIN ANALYZE` before -> `CREATE INDEX` -> `EXPLAIN ANALYZE` after) | M1 (Kashish) | M3 | 3.5 h | P3-02 | `05_Analytics/indexing/` | Done 2026-12-06 |
 | P3-04 | Indexing Report PDF (before/after time & cost comparison) | M1 (Kashish) | M3 | 2 h | P3-03 | `01_Project_Documentation/phase3/P3_04_Indexing_Report.pdf` | Done 2026-12-06 |
 | P3-05 | Phase 3 verification tests | M1 (Kashish) | M3 | 1 h | P3-02, P3-03 | `tests/test_phase3_static.py` | Done 2026-12-06 |
-| P3-06 | Analytical SQL queries (`SUM`, `AVG`, `COUNT`, MoM growth, `BQ-01`–`BQ-13`) | M2 (Aliyah) | M1 | 3 h | P3-01 | `05_Analytics/analytical_sql/` | Todo |
-| P3-07 | OLAP queries (`ROLLUP` Region->Category->Product; `CUBE` Region x Channel) | M2 (Aliyah) | M1 | 2 h | P3-06 | `05_Analytics/olap/` | Todo |
-| P3-08 | Business Insights Report PDF & Decision Page narrative | M2 (Aliyah) | M1 | 2.5 h | P3-06, P3-07 | `01_Project_Documentation/phase3/P3_06_Business_Insights_Report.pdf` | Todo |
+| P3-06 | Analytical SQL queries (`SUM`, `AVG`, `COUNT`, MoM growth, `BQ-01`–`BQ-13`) | M2 (Aliyah) | M1 | 3 h | P3-01 | `05_Analytics/analytical_sql/` | Done 2026-12-07 |
+| P3-07 | OLAP queries (`ROLLUP` Region->Category->Product; `CUBE` Region x Channel) | M2 (Aliyah) | M1 | 2 h | P3-06 | `05_Analytics/olap/` | Done 2026-12-07 |
+| P3-08 | Business Insights Report PDF & Decision Page narrative | M2 (Aliyah) | M1 | 2.5 h | P3-06, P3-07 | `01_Project_Documentation/phase3/P3_06_Business_Insights_Report.pdf` | Done 2026-12-07 |
 | P3-09 | Power BI Dashboard (`.pbix` — 3 pages: Executive Overview, Detailed Analysis, Decision Page) | M3 (Khadija) | M2 | 8–10 h | P3-02, P3-08 | `06_Dashboard/Olist_Commerce360.pbix` | Todo |
 | P3-10 | Dashboard Screenshots PDF | M3 (Khadija) | M2 | 1 h | P3-09 | `01_Project_Documentation/phase3/P3_05_Dashboard_Screenshots.pdf` | Todo |
 | P3-11 | Final Presentation (PPT) — all contribute slides, M2 compiles after P3-09 | M2 (Aliyah) | All | 1.5 h | P3-04, P3-08, P3-09 | `06_Dashboard/Olist_Commerce360_Final_Presentation.pptx` | Todo |
